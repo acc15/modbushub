@@ -1,0 +1,84 @@
+[project]
+name = "modbushub"
+version = "0.1.0"
+description = "TCP hub that exposes inbound Modbus RTU links to clients by unit ID"
+readme = "README.md"
+authors = [
+    { name = "Vyacheslav Mayorov", email = "vyacheslav.mayorov@gmail.com" }
+]
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.14"
+keywords = [
+    "modbus",
+    "modbus-rtu",
+    "tcp",
+    "hub",
+    "relay",
+    "gateway",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Topic :: System :: Hardware",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/acc15/modbushub"
+Repository = "https://github.com/acc15/modbushub"
+Issues = "https://github.com/acc15/modbushub/issues"
+
+[project.scripts]
+modbushub = "modbushub.__main__:main"
+
+[tool.ruff]
+src = ["src"]
+line-length = 100
+
+[tool.ty.rules]
+all = "error"
+
+# Prefer the distro Python for the local development environment.
+[tool.uv]
+python-preference = "system"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.bumpversion]
+commit = true
+tag = true
+tag_name = "v{new_version}"
+tag_message = "Release v{new_version}"
+pre_commit_hooks = [
+    "just check",
+    "uv lock",
+    "git add uv.lock",
+    "uv build --clear",
+]
+
+[[tool.bumpversion.files]]
+filename = "pyproject.toml"
+search = 'version = "{current_version}"'
+replace = 'version = "{new_version}"'
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "bump-my-version>=1.8.1",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.3",
+    "ruff>=0.17.4",
+    "ty>=0.0.100",
+]
